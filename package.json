@@ -1,0 +1,13 @@
+{
+  "name": "commit-isles",
+  "version": "1.0.0",
+  "description": "Your GitHub contribution graph as living islands. Animated SVG for your profile README, no dependencies.",
+  "type": "module",
+  "bin": { "commit-isles": "src/cli.js" },
+  "exports": "./src/render.js",
+  "files": ["src"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=24.2" },
+  "keywords": ["github", "contributions", "contribution-graph", "profile-readme", "svg", "isometric", "github-action"],
+  "license": "MIT"
+}

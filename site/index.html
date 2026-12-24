@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commit Isles: your GitHub year as islands</title>
+<meta name="description" content="Type a GitHub username and see the last year of contributions as islands. Put the picture on your profile README with one workflow file.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body data-theme="day">
+<header>
+  <p class="name">Commit Isles</p>
+  <a href="https://github.com/NeGitNeGel/commit-isles">Source on GitHub</a>
+</header>
+<main>
+  <h1>Your GitHub year, seen from the sea</h1>
+  <form id="form">
+    <label for="user">GitHub username</label>
+    <div class="row">
+      <input id="user" name="user" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="39" required>
+      <button type="submit" class="primary">Draw my isles</button>
+    </div>
+  </form>
+  <p id="status" role="status">This is an example year. Type a username to draw a real one.</p>
+
+  <div id="picture" tabindex="0" role="group" aria-label="Isles picture, scrolls sideways on small screens"></div>
+
+  <div class="controls">
+    <fieldset>
+      <legend>Time of day</legend>
+      <label><input type="radio" name="theme" value="day" checked> Day</label>
+      <label><input type="radio" name="theme" value="sunset"> Sunset</label>
+      <label><input type="radio" name="theme" value="night"> Night</label>
+    </fieldset>
+    <fieldset>
+      <legend>Seasons</legend>
+      <label><input type="radio" name="hemisphere" value="north" checked> Northern</label>
+      <label><input type="radio" name="hemisphere" value="south"> Southern</label>
+    </fieldset>
+    <button type="button" id="motion">Pause motion</button>
+    <button type="button" id="download">Download SVG</button>
+  </div>
+
+  <section aria-labelledby="map">
+    <h2 id="map">How to read the map</h2>
+    <dl>
+      <div><dt>Ground</dt><dd>One tile is one day. More contributions raise it from sand to grass, forest, rock and snow. A day without any is open sea.</dd></div>
+      <div><dt>Houses</dt><dd>One for every seven days in a row.</dd></div>
+      <div><dt>Lighthouse</dt><dd>The last day of your longest streak.</dd></div>
+      <div><dt>Flag</dt><dd>Your best day.</dd></div>
+      <div><dt>Whale</dt><dd>It lives in the middle of your longest break, if that lasted a week or more.</dd></div>
+      <div><dt>Tent or buoy</dt><dd>Today. The tent goes up once you contribute.</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="profile">
+    <h2 id="profile">Put it on your profile</h2>
+    <p>In the repository named after you, save this as <code>.github/workflows/isles.yml</code>, then run it once from the Actions tab. After that it redraws every night.</p>
+    <div class="snippet"><button type="button" data-copy="workflow">Copy workflow</button><pre id="workflow" tabindex="0"></pre></div>
+    <p>Then add this to your <code>README.md</code>.</p>
+    <div class="snippet"><button type="button" data-copy="markdown">Copy README code</button><pre id="markdown" tabindex="0"></pre></div>
+  </section>
+</main>
+<footer>
+  <p>This page asks <a href="https://github.com/grubersjoe/github-contributions-api">github-contributions-api</a>, a separate public service, for the username you type. The GitHub Action uses only GitHub's official API.</p>
+  <p>An independent project, not affiliated with or endorsed by GitHub.</p>
+</footer>
+</body>
+</html>
