@@ -83,7 +83,9 @@ The pictures live alone on a separate `isles` branch that is replaced each night
 Needs Node.js 24.2 or newer, and either a `GITHUB_TOKEN` or a [GitHub CLI](https://cli.github.com) login.
 
 ```sh
-npx github:NeGitNeGel/commit-isles YOUR_USERNAME
+git clone https://github.com/NeGitNeGel/commit-isles
+cd commit-isles
+node src/cli.js YOUR_USERNAME
 ```
 
 This writes `day.svg`, `sunset.svg` and `night.svg` to the current folder. Add `--help` for the options.
